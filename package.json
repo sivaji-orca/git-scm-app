@@ -1,0 +1,77 @@
+{
+  "name": "git-scm-app",
+  "version": "1.0.0",
+  "description": "Central hub for all your Git repositories",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev":      "electron-vite dev",
+    "build":    "electron-vite build",
+    "preview":  "electron-vite preview",
+    "dist":     "npm run build && electron-builder",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:all": "npm run build && electron-builder --mac --win"
+  },
+  "dependencies": {
+    "clsx":           "^2.1.1",
+    "electron-store": "^8.2.0",
+    "lucide-react":   "^0.468.0",
+    "react":          "^18.3.1",
+    "react-dom":      "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "simple-git":     "^3.36.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "^2.0.0",
+    "@electron-toolkit/eslint-config-ts":       "^2.0.0",
+    "@electron-toolkit/tsconfig":               "^1.0.1",
+    "@electron-toolkit/utils":                  "^3.0.0",
+    "@types/node":                              "^22.10.5",
+    "@types/react":                             "^18.3.18",
+    "@types/react-dom":                         "^18.3.5",
+    "@vitejs/plugin-react":                     "^4.3.4",
+    "autoprefixer":                             "^10.4.20",
+    "electron":                                 "^33.3.1",
+    "electron-builder":                         "^25.1.8",
+    "electron-vite":                            "^3.0.0",
+    "postcss":                                  "^8.5.1",
+    "tailwindcss":                              "^3.4.17",
+    "typescript":                               "^5.7.3",
+    "vite":                                     "^6.0.5"
+  },
+  "build": {
+    "appId":       "com.dhurandhar.gitscm",
+    "productName": "Git SCM Manager",
+    "copyright":   "Copyright © 2026 Dhurandhar",
+    "directories": { "output": "dist" },
+    "files":       ["out/**/*", "resources/**/*"],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon":     "build/icon.icns",
+      "target":   [
+        { "target": "dmg", "arch": ["arm64"] },
+        { "target": "dmg", "arch": ["x64"] }
+      ]
+    },
+    "dmg": {
+      "title": "Git SCM Manager",
+      "icon":  "build/icon.icns"
+    },
+    "win": {
+      "icon":   "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick":             false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName":         "Git SCM Manager"
+    },
+    "publish": {
+      "provider":   "github",
+      "owner":      "sivaji-orca",
+      "repo":       "git-scm-app"
+    }
+  }
+}
